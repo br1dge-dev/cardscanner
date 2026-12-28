@@ -15,15 +15,18 @@ export interface OCRDebugInfo {
   numberMatch: string | null;
 }
 
+// Keep the legacy OCR callback signature. Native OCR ignores the optional flag.
+type ProcessImage = (
+  imageDataUrl: string,
+  enablePreprocessing?: boolean
+) => Promise<ROIMetadata & { debug?: OCRDebugInfo }>;
+
 export function useNativeOCR() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
 
-  const processImage = useCallback(async (
-    imageDataUrl: string,
-    _enablePreprocessing: boolean = false
-  ): Promise<ROIMetadata & { debug?: OCRDebugInfo }> => {
+  const processImage = useCallback<ProcessImage>(async (imageDataUrl) => {
     setIsProcessing(true);
     setProgress(0);
     setError(null);

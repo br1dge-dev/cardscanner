@@ -55,7 +55,7 @@ function similarityScore(a: string, b: string): number {
 function normalizeNumber(number: string): string {
   return number.toUpperCase()
     .replace(/\s+/g, '')
-    .replace(/[^A-Z0-9\-]/g, '');
+    .replace(/[^A-Z0-9-]/g, '');
 }
 
 export function useCardMatching(cards: Card[], options: MatchingOptions = {}) {

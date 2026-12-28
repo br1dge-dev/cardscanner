@@ -66,7 +66,7 @@ export const CollectionView: React.FC<CollectionViewProps> = ({
       } else {
         setError(result.error || 'Failed to load collection');
       }
-    } catch (err) {
+    } catch {
       setError('Network error loading collection');
     } finally {
       setIsLoading(false);

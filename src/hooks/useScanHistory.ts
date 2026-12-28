@@ -42,7 +42,7 @@ function saveHistory(entries: ScanHistoryEntry[]) {
   });
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
-  } catch (e) {
+  } catch {
     // localStorage full — strip all retry images and try again
     console.warn('localStorage full, stripping retry images');
     const stripped = cleaned.map(entry =>

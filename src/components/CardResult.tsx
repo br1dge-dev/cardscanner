@@ -67,21 +67,8 @@ const getRarityLabel = (rarity?: string): string => {
   return '• Common';
 };
 
-export const CardResult: React.FC<CardResultProps> = ({
-  match,
-  capturedImage,
-  onSave,
-  onClose,
-  isSaving = false,
-  debugMode = false,
-  marketplace = 'cardmarket',
-  userData = null,
-  isTorchOn = false,
-  onTorchToggle,
-}) => {
-  const [quantity, setQuantity] = useState(1);
-  const [showCapturedImage, setShowCapturedImage] = useState(false);
-
+export const CardResult: React.FC<CardResultProps> = (props) => {
+  const { match, onClose } = props;
   if (!match) {
     return (
       <div className="card-result-overlay" onClick={onClose}>
@@ -99,6 +86,24 @@ export const CardResult: React.FC<CardResultProps> = ({
       </div>
     );
   }
+
+  return <MatchedCardResult {...props} match={match} />;
+};
+
+const MatchedCardResult: React.FC<CardResultProps & { match: CardMatch }> = ({
+  match,
+  capturedImage,
+  onSave,
+  onClose,
+  isSaving = false,
+  debugMode = false,
+  marketplace = 'cardmarket',
+  userData = null,
+  isTorchOn = false,
+  onTorchToggle,
+}) => {
+  const [quantity, setQuantity] = useState(1);
+  const [showCapturedImage, setShowCapturedImage] = useState(false);
 
   const { card, confidence } = match;
   const hasFoil = toBool(card.hasFoil);
